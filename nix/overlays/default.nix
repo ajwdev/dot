@@ -17,6 +17,34 @@ rec {
       doCheck = false;
     });
 
+    # XXX niri 26.04's smithay leaks a CRTC every time a DP-MST connector
+    # vanishes (G9 input switch / power cycle). After 4 leaks niri silently
+    # ignores the monitor until restarted. Fixed in smithay e76f1af14
+    # (Smithay/smithay#2075), not in any niri release yet. Pin a niri main
+    # commit past the dGPU context regression fix. Drop on niri > 26.04.
+    niri = prev.niri.overrideAttrs (
+      oldAttrs:
+      let
+        rev = "5f4469b6a992492cf7221b269e9379f42e737649";
+      in
+      rec {
+        src = prev.fetchFromGitHub {
+          owner = "niri-wm";
+          repo = "niri";
+          inherit rev;
+          hash = "sha256-3nX7BEcI3swElm9J5GycBkyglLYWumtKcIz9eMuo+Ug=";
+        };
+        cargoDeps = prev.rustPlatform.fetchCargoVendor {
+          inherit src;
+          name = "niri-${builtins.substring 0 7 rev}";
+          hash = "sha256-vtTh+TG6TdX46QydGKaeo50u2qdQf3UkQ50EML+5H9c=";
+        };
+        env = oldAttrs.env // {
+          NIRI_BUILD_COMMIT = builtins.substring 0 7 rev;
+        };
+      }
+    );
+
     # libbluray = pkgs.libbluray.override {
     #   withAACS = true;
     #   withBDplus = true;
