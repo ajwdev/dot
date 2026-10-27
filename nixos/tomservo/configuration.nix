@@ -131,28 +131,13 @@
 
   virtualisation.waydroid.enable = true;
 
-  # services = {
-  #   ollama = {
-  #     enable = true;
-  #     acceleration = "rocm";
-  #     # Ollama Port 11434/tcp
-  #     # host = "0.0.0.0";
-  #     # port = 11434;
-  #     # openFirewall = true;
-  #     # pin ollama v0.5.7 until nixpkgs update
-  #     # https://github.com/NixOS/nixpkgs/issues/375359
-  #     package = (
-  #       pinPackage {
-  #         name = "ollama";
-  #         commit = "ad5309a80e00cf392242ccfcc00a1c2b62e1f731";
-  #         sha256 = "sha256:0iqlimxhsbm2jndrzckj5aqhxc2k0jjqsgzcbjk0yvwxkdds0xxp";
-  #       }
-  #     );
-  #     # rocmOverrideGfx = "10.3.0";
-  #     # additional environment variables
-  #     # environmentVariables = { HSA_OVERRIDE_GFX_VERSION="10.3.0"; };
-  #   };
-  # };
+  services.ollama = {
+    enable = true;
+    # `acceleration = "rocm"` was removed upstream; pick the package instead.
+    package = pkgs.ollama-rocm;
+    # 7900 XT is gfx1100 (RDNA3)
+    rocmOverrideGfx = "11.0.0";
+  };
 
   networking.nftables.enable = true;
 
