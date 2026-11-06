@@ -198,4 +198,11 @@ return {
     -- opts = { -- set to setup table
     -- },
   },
+
+  {
+    "CoreyKaylor/diffbandit.nvim",
+    config = function()
+      require("diffbandit").setup()
+    end,
+  },
 }
