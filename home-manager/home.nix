@@ -80,6 +80,7 @@
       glow
 
       claude-code
+      inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.pi
 
       # Dev
       openssl
