@@ -130,13 +130,6 @@ vim.lsp.config("nil_ls", {
 
 vim.lsp.config("yamlls", {
   capabilities = capabilities,
-  settings = {
-    yaml = {
-      schemas = {
-        ["https://api.spinnaker.mgmt.netflix.net/managed/delivery-configs/schema"] = "spinnaker.yml",
-      },
-    },
-  },
 })
 
 vim.lsp.config("qmlls", {
