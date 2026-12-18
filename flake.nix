@@ -51,6 +51,13 @@
     # XXX Don't follow nixpkgs: niri-flake pins libdisplay-info_0_2 which was
     # removed from nixpkgs-unstable in 2026-08-04. Let it use its own nixpkgs.
     niri.url = "github:sodiboo/niri-flake";
+
+    # pi coding agent, upstream flake. Builds from source (no binary cache), so
+    # following nixpkgs costs nothing. Only aarch64 darwin hosts, so the
+    # x86_64-darwin nixpkgs pin can follow too.
+    pi.url = "github:earendil-works/pi/stable";
+    pi.inputs.nixpkgs.follows = "nixpkgs";
+    pi.inputs.nixpkgs-darwin-x64.follows = "nixpkgs";
   };
 
   outputs =
