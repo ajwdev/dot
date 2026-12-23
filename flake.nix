@@ -58,6 +58,12 @@
     pi.url = "github:earendil-works/pi/stable";
     pi.inputs.nixpkgs.follows = "nixpkgs";
     pi.inputs.nixpkgs-darwin-x64.follows = "nixpkgs";
+
+    # Rex terminal multiplexer (Superlogical), official prebuilt flake on the
+    # preview channel. Only patchelfs the release binary, so following nixpkgs
+    # is cheap. Update with `nix flake update rex`.
+    rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+    rex.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
