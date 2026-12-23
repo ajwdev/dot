@@ -15,6 +15,7 @@
     ./dotfiles.nix
     ./devtools.nix
     ./gui.nix
+    inputs.rex.homeManagerModules.default
   ];
 
   home.username = lib.mkDefault "andrew";
@@ -136,6 +137,17 @@
   # so re-attaching tmux or opening a new SSH session reuses the same agent
   # instead of losing it. On Darwin the system keychain-backed agent is used.
   services.ssh-agent.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
+
+  # Rex multiplexer: CLI + terminfo everywhere. ~/.ssh/config is a static
+  # dotfile rather than programs.ssh, so skip the ssh guard; without it the
+  # server doesn't claim TERM=xterm-rex. Personal server (systemd user unit)
+  # on Linux only; on macOS the Rex app runs the server. Run
+  # `loginctl enable-linger` to keep sessions alive across logout.
+  programs.rex = {
+    enable = true;
+    sshGuard = false;
+  };
+  services.rex.enable = pkgs.stdenv.hostPlatform.isLinux && !config.dotfiles.work.enable;
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   home.stateVersion = "23.05";
